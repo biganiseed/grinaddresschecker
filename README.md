@@ -2,7 +2,7 @@
 
 Check whether a Grin Slatepack address (`grin1…`) can be reached over Tor. The checker calls the wallet's foreign API and reports its current reachability.
 
-[Open Grin Address Checker](https://grincheck.easygrin.org/) · [简体中文](https://grincheck.easygrin.org/?lang=zh)
+[Open Grin Address Checker](https://grincheck.easygrin.org/)
 
 ## Using the checker
 
@@ -10,19 +10,15 @@ Check whether a Grin Slatepack address (`grin1…`) can be reached over Tor. The
 2. A checkmark means the wallet responded. A cross means the address could not be reached.
 3. Select the address field to reuse a recently checked address. The browser cookie keeps up to 10 distinct addresses, most recent first, for 30 days.
 
-The interface supports 19 languages. It uses the browser's `Accept-Language` preference and falls back to English. Add `?lang=en` or `?lang=zh` to override the preference.
+## Multilingual support
 
-## Screenshots
+The checker is available in **19 languages**. It follows the browser's language preferences and falls back to English when no supported language matches. Use the `lang` query parameter to choose a language explicitly, for example `?lang=fr` or `?lang=ja`.
 
-Both screenshots show a successful check on the live site. The wallet address has been redacted.
+## Screenshot
 
-**English**
+This screenshot shows a successful check on the live site. The wallet address has been redacted.
 
-![Live English checker with a successful wallet reachability result](docs/check-en.png)
-
-**简体中文**
-
-![线上简体中文检测页面，显示钱包可以连接](docs/check-zh.png)
+![Live checker with a successful wallet reachability result](docs/check-en.png)
 
 ## Wallet check API
 
