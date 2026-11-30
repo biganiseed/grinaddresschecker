@@ -42,72 +42,84 @@ $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUO
       content="<?= $t('description') ?>"
     />
     <title><?= $t('title') ?></title>
-    <link href="./css/bootstrap.min.css" rel="stylesheet" />
-    <link href="./style.css" rel="stylesheet" />
+    <link href="./css/easygrin-theme.css" rel="stylesheet" />
+    <link href="./style.css?v=2" rel="stylesheet" />
   </head>
-  <body class="text-center">
-    <form class="form-address">
-      <img class="mb-4" src="./grinpp.png" alt="Grin++" width="120" />
-      <label for="address" class="sr-only"><?= $t('address') ?></label>
-      <input
-        type="text"
-        id="address"
-        class="form-control mx-auto"
-        placeholder="<?= $t('placeholder') ?>"
-        required
-        autofocus
-      />
-      <button
-        id="check"
-        class="btn btn-light btn-block mx-auto"
-        type="button"
-        style="display: block"
-      >
-        <?= $t('check') ?>
-      </button>
-      <div
-        id="spinner"
-        class="spinner-border text-light"
-        role="status"
-        style="display: none"
-      >
-        <span class="sr-only"><?= $t('loading') ?></span>
-      </div>
-      <div
-        id="fail"
-        class="alert alert-danger alert-dismissible"
-        style="display: none"
-        role="alert"
-      >
-        <?= $t('fail') ?>
+  <body class="bg-light">
+    <header class="sticky-top bg-secondary text-white">
+      <nav class="container d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+        <a href="https://easygrin.org/" class="d-inline-flex align-items-center gap-2 fs-4 fw-bold text-primary text-decoration-none">
+          <img src="./easygrin.png" class="brand-logo" alt="" />
+          <?= $lang === 'zh' ? '轻松古灵' : 'Easygrin' ?>
+        </a>
+        <div class="nav gap-3">
+          <a class="nav-link p-0" href="https://wallet.easygrin.org/"><?= $lang === 'zh' ? '钱包' : 'Wallet' ?></a>
+          <a class="nav-link p-0" href="https://pool.easygrin.org/"><?= $lang === 'zh' ? '矿池' : 'Pool' ?></a>
+          <a class="nav-link p-0" href="https://solo.easygrin.org/">Solo</a>
+        </div>
+      </nav>
+    </header>
+    <main class="container py-5">
+      <form class="form-address border bg-white mx-auto p-4 text-center">
+        <h1 class="h4 mb-4"><?= $t('title') ?></h1>
+        <label for="address" class="visually-hidden"><?= $t('address') ?></label>
+        <input
+          type="text"
+          id="address"
+          class="form-control mx-auto"
+          placeholder="<?= $t('placeholder') ?>"
+          required
+          autofocus
+        />
         <button
+          id="check"
+          class="btn btn-primary w-100"
           type="button"
-          class="close"
-          onclick="$('#fail').hide()"
-          aria-label="<?= $t('close') ?>"
+          style="display: block"
         >
-          <span aria-hidden="true">&times;</span>
+          <?= $t('check') ?>
         </button>
-      </div>
-      <div
-        id="success"
-        class="alert alert-success alert-dismissible"
-        style="display: none"
-        role="alert"
-      >
-        <?= $t('success') ?>
-        <button
-          type="button"
-          class="close"
-          onclick="$('#success').hide()"
-          aria-label="<?= $t('close') ?>"
+        <div
+          id="spinner"
+          class="spinner-border text-primary"
+          role="status"
+          style="display: none"
         >
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-    </form>
+          <span class="visually-hidden"><?= $t('loading') ?></span>
+        </div>
+        <div
+          id="fail"
+          class="alert alert-danger alert-dismissible"
+          style="display: none"
+          role="alert"
+        >
+          <?= $t('fail') ?>
+          <button
+            type="button"
+            class="btn-close"
+            onclick="$('#fail').hide()"
+            aria-label="<?= $t('close') ?>"
+          >
+          </button>
+        </div>
+        <div
+          id="success"
+          class="alert alert-success alert-dismissible"
+          style="display: none"
+          role="alert"
+        >
+          <?= $t('success') ?>
+          <button
+            type="button"
+            class="btn-close"
+            onclick="$('#success').hide()"
+            aria-label="<?= $t('close') ?>"
+          >
+          </button>
+        </div>
+      </form>
+    </main>
     <script src="./js/jquery-3.6.0.min.js"></script>
-    <script src="./js/bootstrap.bundle.min.js"></script>
     <script src="./js/checker.js"></script>
     <script>
       $(document).ready(function () {
