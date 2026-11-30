@@ -42,54 +42,47 @@
       >
         <span class="sr-only">Loading...</span>
       </div>
-      <p class="mt-5 mb-3 text-muted">
-        Never forget that when <b>You grinnin', You winnin'</b>.
-      </p>
-      <p class="text-muted">
-        <small
-          >grinchck.ahcbagldgzdpa74g2mh74fvk5zjzpfjbvgqin6g3mfuu66tynv2gkiid.onion</small
+      <div
+        id="fail"
+        class="alert alert-danger alert-dismissible"
+        style="display: none"
+        role="alert"
+      >
+        <strong>Holy guacamole!</strong> This Wallet is not Reachable 😫
+        <button
+          type="button"
+          class="close"
+          onclick="$('#fail').hide()"
+          aria-label="Close"
         >
-      </p>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div
+        id="success"
+        class="alert alert-success alert-dismissible"
+        style="display: none"
+        role="alert"
+      >
+        <strong>Awesome!</strong> This Wallet is Reachable, you shouldn't have any
+        issue to receive using this address 😀
+        <button
+          type="button"
+          class="close"
+          onclick="$('#success').hide()"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
     </form>
-    <div
-      id="fail"
-      class="alert alert-danger alert-dismissible"
-      style="display: none"
-      role="alert"
-    >
-      <strong>Holy guacamole!</strong> This Wallet is not Reachable 😫
-      <button
-        type="button"
-        class="close"
-        onclick="$('#fail').hide()"
-        aria-label="Close"
-      >
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
-    <div
-      id="success"
-      class="alert alert-success alert-dismissible"
-      style="display: none"
-      role="alert"
-    >
-      <strong>Awesome!</strong> This Wallet is Reachable, you shouldn't have any
-      issue to receive using this address 😀
-      <button
-        type="button"
-        class="close"
-        onclick="$('#success').hide()"
-        aria-label="Close"
-      >
-        <span aria-hidden="true">&times;</span>
-      </button>
-    </div>
     <script src="./js/jquery-3.6.0.min.js"></script>
     <script src="./js/bootstrap.bundle.min.js"></script>
     <script src="./js/checker.js"></script>
     <script>
       $(document).ready(function () {
         $("#check").click(function () {
+          $("#fail, #success").hide();
           $("#address").prop("disabled", true);
           $("#check").hide();
           $("#spinner").show();
