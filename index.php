@@ -69,12 +69,15 @@ $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUO
           class="form-control mx-auto"
           placeholder="<?= $t('placeholder') ?>"
           required
+          autocomplete="off"
+          aria-controls="address-history"
           autofocus
         />
+        <div id="address-history" class="list-group mb-3 text-start" dir="ltr" hidden></div>
         <button
           id="check"
           class="btn btn-primary w-100"
-          type="button"
+          type="submit"
           style="display: block"
         >
           <?= $t('check') ?>
@@ -121,16 +124,22 @@ $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUO
     </main>
     <script src="./js/jquery-3.6.0.min.js"></script>
     <script src="./js/checker.js"></script>
+    <script src="./js/address-history.js"></script>
     <script>
       $(document).ready(function () {
-        $("#check").click(function () {
+        $("#address").closest("form").on("submit", function (event) {
+          event.preventDefault();
+          if ($("#address").prop("disabled")) return;
+
+          const address = $("#address").val().trim();
+          rememberAddress(address);
           $("#fail, #success").hide();
           $("#address").prop("disabled", true);
           $("#check").hide();
           $("#spinner").show();
 
           check(
-            $("#address").val().trim(),
+            address,
             function () {
               $("#success").show();
             },
