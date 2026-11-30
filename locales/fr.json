@@ -1,0 +1,11 @@
+{
+  "title": "Vérifier l’accès à un portefeuille Grin",
+  "description": "Vérifier l’accès à un portefeuille Grin · Grin++",
+  "address": "Adresse du portefeuille Grin",
+  "placeholder": "Adresse commençant par grin1",
+  "check": "Vérifier l’accès",
+  "loading": "Vérification en cours…",
+  "close": "Fermer",
+  "fail": "Ce portefeuille est inaccessible.",
+  "success": "Ce portefeuille est accessible."
+}

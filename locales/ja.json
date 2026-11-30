@@ -1,0 +1,11 @@
+{
+  "title": "Grinウォレットの接続確認",
+  "description": "Grinウォレットの接続確認 · Grin++",
+  "address": "Grinウォレットのアドレス",
+  "placeholder": "grin1で始まるアドレス",
+  "check": "接続を確認",
+  "loading": "確認中…",
+  "close": "閉じる",
+  "fail": "このウォレットに接続できません。",
+  "success": "このウォレットに接続できます。"
+}

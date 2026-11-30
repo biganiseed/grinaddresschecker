@@ -1,0 +1,11 @@
+{
+  "title": "Periksa akses ke dompet Grin",
+  "description": "Periksa akses ke dompet Grin · Grin++",
+  "address": "Alamat dompet Grin",
+  "placeholder": "Alamat yang diawali grin1",
+  "check": "Periksa akses",
+  "loading": "Sedang memeriksa…",
+  "close": "Tutup",
+  "fail": "Dompet ini tidak dapat diakses.",
+  "success": "Dompet ini dapat diakses."
+}

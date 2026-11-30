@@ -1,0 +1,11 @@
+{
+  "title": "Grin cüzdanına erişimi kontrol edin",
+  "description": "Grin cüzdanına erişimi kontrol edin · Grin++",
+  "address": "Grin cüzdan adresi",
+  "placeholder": "grin1 ile başlayan adres",
+  "check": "Erişimi kontrol et",
+  "loading": "Kontrol ediliyor…",
+  "close": "Kapat",
+  "fail": "Bu cüzdana erişilemiyor.",
+  "success": "Bu cüzdana erişilebiliyor."
+}

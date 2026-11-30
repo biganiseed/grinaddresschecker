@@ -1,0 +1,11 @@
+{
+  "title": "Controleer of een Grin-wallet bereikbaar is",
+  "description": "Controleer of een Grin-wallet bereikbaar is · Grin++",
+  "address": "Adres van de Grin-wallet",
+  "placeholder": "Adres dat begint met grin1",
+  "check": "Bereikbaarheid controleren",
+  "loading": "Bezig met controleren…",
+  "close": "Sluiten",
+  "fail": "Deze wallet is niet bereikbaar.",
+  "success": "Deze wallet is bereikbaar."
+}

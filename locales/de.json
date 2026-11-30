@@ -1,0 +1,11 @@
+{
+  "title": "Erreichbarkeit einer Grin-Wallet prüfen",
+  "description": "Erreichbarkeit einer Grin-Wallet prüfen · Grin++",
+  "address": "Grin-Wallet-Adresse",
+  "placeholder": "Adresse beginnt mit grin1",
+  "check": "Erreichbarkeit prüfen",
+  "loading": "Prüfung läuft…",
+  "close": "Schließen",
+  "fail": "Diese Wallet ist nicht erreichbar.",
+  "success": "Diese Wallet ist erreichbar."
+}

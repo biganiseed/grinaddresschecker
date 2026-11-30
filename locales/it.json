@@ -1,0 +1,11 @@
+{
+  "title": "Verifica l’accessibilità di un portafoglio Grin",
+  "description": "Verifica l’accessibilità di un portafoglio Grin · Grin++",
+  "address": "Indirizzo del portafoglio Grin",
+  "placeholder": "Indirizzo che inizia con grin1",
+  "check": "Verifica l’accesso",
+  "loading": "Verifica in corso…",
+  "close": "Chiudi",
+  "fail": "Questo portafoglio non è raggiungibile.",
+  "success": "Questo portafoglio è raggiungibile."
+}

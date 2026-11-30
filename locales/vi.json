@@ -1,0 +1,11 @@
+{
+  "title": "Kiểm tra kết nối tới ví Grin",
+  "description": "Kiểm tra kết nối tới ví Grin · Grin++",
+  "address": "Địa chỉ ví Grin",
+  "placeholder": "Địa chỉ bắt đầu bằng grin1",
+  "check": "Kiểm tra kết nối",
+  "loading": "Đang kiểm tra…",
+  "close": "Đóng",
+  "fail": "Không thể kết nối tới ví này.",
+  "success": "Có thể kết nối tới ví này."
+}

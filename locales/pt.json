@@ -1,0 +1,11 @@
+{
+  "title": "Verifique o acesso a uma carteira Grin",
+  "description": "Verifique o acesso a uma carteira Grin · Grin++",
+  "address": "Endereço da carteira Grin",
+  "placeholder": "Endereço que começa com grin1",
+  "check": "Verificar acesso",
+  "loading": "A verificar…",
+  "close": "Fechar",
+  "fail": "Esta carteira não está acessível.",
+  "success": "Esta carteira está acessível."
+}

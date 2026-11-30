@@ -1,0 +1,11 @@
+{
+  "title": "Comprueba el acceso a una cartera Grin",
+  "description": "Comprueba el acceso a una cartera Grin · Grin++",
+  "address": "Dirección de la cartera Grin",
+  "placeholder": "Dirección que empieza por grin1",
+  "check": "Comprobar acceso",
+  "loading": "Comprobando…",
+  "close": "Cerrar",
+  "fail": "No se puede acceder a esta cartera.",
+  "success": "Se puede acceder a esta cartera."
+}

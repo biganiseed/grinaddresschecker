@@ -1,15 +1,24 @@
 <?php
+$localeFiles = [];
+foreach (glob(__DIR__ . '/locales/*.json') as $file) {
+    $localeFiles[basename($file, '.json')] = $file;
+}
+
 $lang = $_GET['lang'] ?? null;
-if (!in_array($lang, ['en', 'zh'], true)) {
+if (!in_array($lang, array_keys($localeFiles), true)) {
     $lang = 'en';
     $highestQuality = 0;
     foreach (explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '') as $range) {
-        if (!preg_match('/^\s*(en|zh)(?:-[a-z0-9]{1,8})*\s*(?:;\s*q=(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?))?\s*$/i', $range, $match)) {
+        if (!preg_match('/^\s*([a-z]{2})(?:-[a-z0-9]{1,8})*\s*(?:;\s*q=(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?))?\s*$/i', $range, $match)) {
+            continue;
+        }
+        $candidate = strtolower($match[1]);
+        if (!isset($localeFiles[$candidate])) {
             continue;
         }
         $quality = isset($match[2]) ? (float) $match[2] : 1;
         if ($quality > $highestQuality) {
-            $lang = strtolower($match[1]);
+            $lang = $candidate;
             $highestQuality = $quality;
         }
     }
@@ -17,11 +26,11 @@ if (!in_array($lang, ['en', 'zh'], true)) {
 
 header('Content-Language: ' . $lang);
 header('Vary: Accept-Language');
-$messages = json_decode(file_get_contents(__DIR__ . "/locales/$lang.json"), true, 512, JSON_THROW_ON_ERROR);
+$messages = json_decode(file_get_contents($localeFiles[$lang]), true, 512, JSON_THROW_ON_ERROR);
 $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-<html lang="<?= $lang ?>">
+<html lang="<?= $lang ?>"<?= $lang === 'ar' ? ' dir="rtl"' : '' ?>>
   <head>
     <meta charset="utf-8" />
     <meta

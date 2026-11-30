@@ -1,0 +1,11 @@
+{
+  "title": "Sprawdź dostępność portfela Grin",
+  "description": "Sprawdź dostępność portfela Grin · Grin++",
+  "address": "Adres portfela Grin",
+  "placeholder": "Adres zaczynający się od grin1",
+  "check": "Sprawdź dostępność",
+  "loading": "Sprawdzanie…",
+  "close": "Zamknij",
+  "fail": "Ten portfel jest niedostępny.",
+  "success": "Ten portfel jest dostępny."
+}
