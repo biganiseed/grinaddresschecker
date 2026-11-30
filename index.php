@@ -43,7 +43,7 @@ $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUO
     />
     <title><?= $t('title') ?></title>
     <link href="./css/easygrin-theme.css" rel="stylesheet" />
-    <link href="./style.css?v=2" rel="stylesheet" />
+    <link href="./style.css?v=3" rel="stylesheet" />
   </head>
   <body class="bg-light">
     <header class="sticky-top bg-secondary text-white">
@@ -92,33 +92,25 @@ $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUO
         </div>
         <div
           id="fail"
-          class="alert alert-danger alert-dismissible"
+          class="alert alert-danger"
           style="display: none"
           role="alert"
         >
-          <?= $t('fail') ?>
-          <button
-            type="button"
-            class="btn-close"
-            onclick="$('#fail').hide()"
-            aria-label="<?= $t('close') ?>"
-          >
-          </button>
+          <span class="result-message">
+            <span aria-hidden="true" class="fw-bold">✗</span>
+            <span><?= $t('fail') ?></span>
+          </span>
         </div>
         <div
           id="success"
-          class="alert alert-success alert-dismissible"
+          class="alert alert-success"
           style="display: none"
           role="alert"
         >
-          <?= $t('success') ?>
-          <button
-            type="button"
-            class="btn-close"
-            onclick="$('#success').hide()"
-            aria-label="<?= $t('close') ?>"
-          >
-          </button>
+          <span class="result-message">
+            <span aria-hidden="true" class="fw-bold">✓</span>
+            <span><?= $t('success') ?></span>
+          </span>
         </div>
       </form>
     </main>
