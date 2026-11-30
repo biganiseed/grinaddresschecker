@@ -6,19 +6,43 @@ use Base32\Base32;
 
 const TOR_PROXY = "127.0.0.1:9050";
 
-if (!isset($_POST['wallet']) || !is_string($_POST['wallet'])) {
-    http_response_code(400);
-    exit("missing arguments");
+$requestPath = explode('?', $_SERVER['REQUEST_URI'] ?? '', 2)[0];
+$isWalletCheckApi = str_starts_with($requestPath, '/walletcheck/');
+if ($isWalletCheckApi && $_SERVER['REQUEST_METHOD'] !== 'GET') {
+    header('Allow: GET');
+    http_response_code(405);
+    exit;
 }
 
-$wallet = trim($_POST['wallet']);
+function finishWalletCheck(bool $reachable, int $status, string $error = ''): never
+{
+    global $isWalletCheckApi;
+    if ($isWalletCheckApi) {
+        header('Content-Type: application/json');
+        header('Access-Control-Allow-Origin: *');
+        header('Cache-Control: no-store');
+        exit(json_encode(['isWalletValid' => $reachable]));
+    }
 
-if (strlen($wallet) !== 63) {
-    http_response_code(400);
-    exit("invalid arguments");
-} elseif (substr($wallet, 0, 5) !== "grin1") {
-    http_response_code(400);
-    exit("invalid arguments");
+    http_response_code($status);
+    if ($status === 400) {
+        exit($error);
+    }
+    header('Content-Type: application/json');
+    exit(json_encode(['error' => $error]));
+}
+
+$wallet = $isWalletCheckApi
+    ? rawurldecode(substr($requestPath, strlen('/walletcheck/')))
+    : ($_POST['wallet'] ?? null);
+
+if (!is_string($wallet)) {
+    finishWalletCheck(false, 400, 'missing arguments');
+}
+
+$wallet = trim($wallet);
+if (!preg_match('/^grin1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{58}$/D', $wallet)) {
+    finishWalletCheck(false, 400, 'invalid arguments');
 }
 
 // let's find the public key...
@@ -29,8 +53,7 @@ try {
         throw new Exception('Invalid public key length');
     }
 } catch (Throwable $error) {
-    http_response_code(400);
-    exit("invalid arguments");
+    finishWalletCheck(false, 400, 'invalid arguments');
 }
 $pkb = pack("C*", ...$decoded); // binary public key
 // let's get the checksum
@@ -77,15 +100,5 @@ $output = curl_exec($ch);
 $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
 curl_close($ch);
-http_response_code($httpcode);
-
-header('Content-type: application/json');
-$error = "";
-if ($httpcode !== 200) {
-    http_response_code(404);
-    $error = "not reachable";
-} else {
-    http_response_code(200);
-}
-
-exit("{\"error\": \"{$error}\"}");
+$reachable = $httpcode === 200;
+finishWalletCheck($reachable, $reachable ? 200 : 404, $reachable ? '' : 'not reachable');
