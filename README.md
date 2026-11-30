@@ -14,7 +14,7 @@ The interface supports 19 languages. It uses the browser's `Accept-Language` pre
 
 ## Screenshots
 
-Both screenshots show a successful check on the live site.
+Both screenshots show a successful check on the live site. The wallet address has been redacted.
 
 **English**
 
