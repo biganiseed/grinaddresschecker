@@ -1,0 +1,11 @@
+{
+  "title": "Is this Grin Wallet URL Reachable?",
+  "description": "Check whether a Grin Wallet is Reachable or Not - Grin++",
+  "address": "Grin Address",
+  "placeholder": "grin1 address",
+  "check": "Check if this Wallet is Reachable",
+  "loading": "Loading...",
+  "close": "Close",
+  "fail": "This wallet is not reachable.",
+  "success": "This wallet is reachable."
+}

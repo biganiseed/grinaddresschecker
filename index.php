@@ -1,5 +1,27 @@
+<?php
+$lang = $_GET['lang'] ?? null;
+if (!in_array($lang, ['en', 'zh'], true)) {
+    $lang = 'en';
+    $highestQuality = 0;
+    foreach (explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '') as $range) {
+        if (!preg_match('/^\s*(en|zh)(?:-[a-z0-9]{1,8})*\s*(?:;\s*q=(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?))?\s*$/i', $range, $match)) {
+            continue;
+        }
+        $quality = isset($match[2]) ? (float) $match[2] : 1;
+        if ($quality > $highestQuality) {
+            $lang = strtolower($match[1]);
+            $highestQuality = $quality;
+        }
+    }
+}
+
+header('Content-Language: ' . $lang);
+header('Vary: Accept-Language');
+$messages = json_decode(file_get_contents(__DIR__ . "/locales/$lang.json"), true, 512, JSON_THROW_ON_ERROR);
+$t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?= $lang ?>">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -8,21 +30,21 @@
     />
     <meta
       name="description"
-      content="Check whether a Grin Wallet is Reachable or Not - Grin++"
+      content="<?= $t('description') ?>"
     />
-    <title>Is this Grin Wallet URL Reachable?</title>
+    <title><?= $t('title') ?></title>
     <link href="./css/bootstrap.min.css" rel="stylesheet" />
     <link href="./style.css" rel="stylesheet" />
   </head>
   <body class="text-center">
     <form class="form-address">
       <img class="mb-4" src="./grinpp.png" alt="Grin++" width="120" />
-      <label for="address" class="sr-only">Grin Address</label>
+      <label for="address" class="sr-only"><?= $t('address') ?></label>
       <input
         type="text"
         id="address"
         class="form-control mx-auto"
-        placeholder="grin1 address"
+        placeholder="<?= $t('placeholder') ?>"
         required
         autofocus
       />
@@ -32,7 +54,7 @@
         type="button"
         style="display: block"
       >
-        Check if this Wallet is Reachable
+        <?= $t('check') ?>
       </button>
       <div
         id="spinner"
@@ -40,7 +62,7 @@
         role="status"
         style="display: none"
       >
-        <span class="sr-only">Loading...</span>
+        <span class="sr-only"><?= $t('loading') ?></span>
       </div>
       <div
         id="fail"
@@ -48,12 +70,12 @@
         style="display: none"
         role="alert"
       >
-        <strong>Holy guacamole!</strong> This Wallet is not Reachable 😫
+        <?= $t('fail') ?>
         <button
           type="button"
           class="close"
           onclick="$('#fail').hide()"
-          aria-label="Close"
+          aria-label="<?= $t('close') ?>"
         >
           <span aria-hidden="true">&times;</span>
         </button>
@@ -64,13 +86,12 @@
         style="display: none"
         role="alert"
       >
-        <strong>Awesome!</strong> This Wallet is Reachable, you shouldn't have any
-        issue to receive using this address 😀
+        <?= $t('success') ?>
         <button
           type="button"
           class="close"
           onclick="$('#success').hide()"
-          aria-label="Close"
+          aria-label="<?= $t('close') ?>"
         >
           <span aria-hidden="true">&times;</span>
         </button>
