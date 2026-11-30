@@ -6,7 +6,7 @@ use Base32\Base32;
 
 const TOR_PROXY = "127.0.0.1:9050";
 
-if (array_key_exists('wallet', $_POST) === false) {
+if (!isset($_POST['wallet']) || !is_string($_POST['wallet'])) {
     http_response_code(400);
     exit("missing arguments");
 }
@@ -22,8 +22,16 @@ if (strlen($wallet) !== 63) {
 }
 
 // let's find the public key...
-$data = decodeRaw($wallet)[1]; // bech32 decode
-$decoded = convertBits($data, count($data), 5, 8, false);
+try {
+    $data = decodeRaw($wallet)[1]; // bech32 decode
+    $decoded = convertBits($data, count($data), 5, 8, false);
+    if (count($decoded) !== 32) {
+        throw new Exception('Invalid public key length');
+    }
+} catch (Throwable $error) {
+    http_response_code(400);
+    exit("invalid arguments");
+}
 $pkb = pack("C*", ...$decoded); // binary public key
 // let's get the checksum
 $checksum = hash("sha3-256", b".onion checksum" . $pkb . "\x03", true);

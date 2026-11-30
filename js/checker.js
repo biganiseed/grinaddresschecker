@@ -1,6 +1,6 @@
 function check(address, onSuccess, onError, onComplete) {
   $.ajax({
-    timeout: 30000,
+    timeout: 45000,
     type: "POST",
     url: "/check/",
     dataType: "json",
