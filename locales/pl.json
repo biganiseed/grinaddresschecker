@@ -7,5 +7,6 @@
   "loading": "Sprawdzanie…",
   "close": "Zamknij",
   "fail": "Ten portfel jest niedostępny.",
-  "success": "Ten portfel jest dostępny."
+  "success": "Ten portfel jest dostępny.",
+  "other_checkers": "Inne narzędzia do sprawdzania portfeli"
 }

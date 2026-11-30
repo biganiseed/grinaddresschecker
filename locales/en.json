@@ -7,5 +7,6 @@
   "loading": "Loading...",
   "close": "Close",
   "fail": "This wallet is not reachable.",
-  "success": "This wallet is reachable."
+  "success": "This wallet is reachable.",
+  "other_checkers": "Other wallet checkers"
 }

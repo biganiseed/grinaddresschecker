@@ -7,5 +7,6 @@
   "loading": "Comprobando…",
   "close": "Cerrar",
   "fail": "No se puede acceder a esta cartera.",
-  "success": "Se puede acceder a esta cartera."
+  "success": "Se puede acceder a esta cartera.",
+  "other_checkers": "Otros verificadores de carteras"
 }

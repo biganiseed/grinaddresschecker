@@ -114,6 +114,40 @@ $t = static fn(string $key): string => htmlspecialchars($messages[$key], ENT_QUO
         </div>
       </form>
     </main>
+    <footer class="container pb-5">
+      <section class="border-top pt-4" aria-labelledby="other-checkers">
+        <h2 id="other-checkers" class="h6 mb-3"><?= $t('other_checkers') ?></h2>
+        <ul class="list-unstyled row g-3 mb-0">
+          <li class="col-12 col-md-4">
+            <a class="d-flex align-items-center gap-2 h-100 p-3 bg-white border text-decoration-none text-dark" href="https://grincheck.2miners.com/">
+              <img src="./grinpp.png" alt="" width="28" height="28" />
+              <span class="text-break">
+                <strong class="d-block">2Miners Grin Wallet Checker</strong>
+                <small class="text-muted" dir="ltr">https://grincheck.2miners.com/</small>
+              </span>
+            </a>
+          </li>
+          <li class="col-12 col-md-4">
+            <a class="d-flex align-items-center gap-2 h-100 p-3 bg-white border text-decoration-none text-dark" href="https://grinnode.live/tools/wallet-checker">
+              <img src="./images/checkers/grinnode.ico" alt="" width="28" height="28" />
+              <span class="text-break">
+                <strong class="d-block">Grinnode.live Wallet Checker</strong>
+                <small class="text-muted" dir="ltr">https://grinnode.live/tools/wallet-checker</small>
+              </span>
+            </a>
+          </li>
+          <li class="col-12 col-md-4">
+            <a class="d-flex align-items-center gap-2 h-100 p-3 bg-white border text-decoration-none text-dark" href="https://scan.grin.money/wallet-check">
+              <img src="./images/checkers/grin-money.svg" alt="" width="28" height="28" />
+              <span class="text-break">
+                <strong class="d-block">Grin Money Wallet Checker</strong>
+                <small class="text-muted" dir="ltr">https://scan.grin.money/wallet-check</small>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </footer>
     <script src="./js/jquery-3.6.0.min.js"></script>
     <script src="./js/checker.js"></script>
     <script src="./js/address-history.js"></script>

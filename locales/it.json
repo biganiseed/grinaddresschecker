@@ -7,5 +7,6 @@
   "loading": "Verifica in corso…",
   "close": "Chiudi",
   "fail": "Questo portafoglio non è raggiungibile.",
-  "success": "Questo portafoglio è raggiungibile."
+  "success": "Questo portafoglio è raggiungibile.",
+  "other_checkers": "Altri strumenti di verifica"
 }

@@ -7,5 +7,6 @@
   "loading": "正在检测…",
   "close": "关闭",
   "fail": "无法连接到此钱包。",
-  "success": "此钱包可以连接。"
+  "success": "此钱包可以连接。",
+  "other_checkers": "其他钱包检测工具"
 }

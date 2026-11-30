@@ -7,5 +7,6 @@
   "loading": "Prüfung läuft…",
   "close": "Schließen",
   "fail": "Diese Wallet ist nicht erreichbar.",
-  "success": "Diese Wallet ist erreichbar."
+  "success": "Diese Wallet ist erreichbar.",
+  "other_checkers": "Weitere Wallet-Prüfungen"
 }

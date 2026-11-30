@@ -7,5 +7,6 @@
   "loading": "Vérification en cours…",
   "close": "Fermer",
   "fail": "Ce portefeuille est inaccessible.",
-  "success": "Ce portefeuille est accessible."
+  "success": "Ce portefeuille est accessible.",
+  "other_checkers": "Autres outils de vérification"
 }

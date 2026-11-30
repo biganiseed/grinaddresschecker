@@ -7,5 +7,6 @@
   "loading": "Kontrol ediliyor…",
   "close": "Kapat",
   "fail": "Bu cüzdana erişilemiyor.",
-  "success": "Bu cüzdana erişilebiliyor."
+  "success": "Bu cüzdana erişilebiliyor.",
+  "other_checkers": "Diğer cüzdan kontrol araçları"
 }

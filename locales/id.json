@@ -7,5 +7,6 @@
   "loading": "Sedang memeriksa…",
   "close": "Tutup",
   "fail": "Dompet ini tidak dapat diakses.",
-  "success": "Dompet ini dapat diakses."
+  "success": "Dompet ini dapat diakses.",
+  "other_checkers": "Alat pemeriksa dompet lainnya"
 }

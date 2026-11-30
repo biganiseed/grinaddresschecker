@@ -7,5 +7,6 @@
   "loading": "Đang kiểm tra…",
   "close": "Đóng",
   "fail": "Không thể kết nối tới ví này.",
-  "success": "Có thể kết nối tới ví này."
+  "success": "Có thể kết nối tới ví này.",
+  "other_checkers": "Công cụ kiểm tra ví khác"
 }

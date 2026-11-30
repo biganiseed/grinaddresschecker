@@ -7,5 +7,6 @@
   "loading": "Bezig met controleren…",
   "close": "Sluiten",
   "fail": "Deze wallet is niet bereikbaar.",
-  "success": "Deze wallet is bereikbaar."
+  "success": "Deze wallet is bereikbaar.",
+  "other_checkers": "Andere walletcheckers"
 }
